@@ -11,6 +11,34 @@ public class Palavra {
     protected List<Letra> letras; // Lista de letras da palavra
     private boolean descoberta; // Indica se a palavra já foi descoberta ou não
 
+    //Guardar as dicas por palavras
+    private Dica dica1;
+    private Dica dica2;
+    private Dica dica3;
+
+    public void anexarDicas(List<Dica> dicas) {
+        // limpa e posiciona por nível (1,2,3)
+        this.dica1 = null; this.dica2 = null; this.dica3 = null;
+        for (Dica d : dicas) {
+            switch (d.getNivel()) {
+                case 1 -> this.dica1 = d;
+                case 2 -> this.dica2 = d;
+                case 3 -> this.dica3 = d;
+                default -> { /* ignorar niveis fora de 1..3 */ }
+            }
+        }
+    }
+
+    public Dica getDica1() { 
+        return dica1; 
+    }
+    public Dica getDica2() { 
+        return dica2;
+    }
+    public Dica getDica3() { 
+        return dica3; 
+    }
+
 
     public Palavra(String texto) {
         this.texto = texto.toLowerCase(); // deixa tudo minúsculo para facilitar comparações
@@ -99,5 +127,10 @@ public class Palavra {
 
         int indice = ThreadLocalRandom.current().nextInt(palavras.size());
         return new Palavra(palavras.get(indice));
+    }
+
+    @Override
+    public String toString() { 
+        return exibirPalavraParcial(); 
     }
 }

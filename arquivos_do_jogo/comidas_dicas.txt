@@ -1,0 +1,51 @@
+# comidas
+pizza|assada|com queijo|italiana
+hamburguer|grelhado|com carne e pão|americana
+lasanha|em camadas|com molho e queijo|italiana
+macarrao|cozido|com molho|italiana
+feijoada|encorpada|com feijão preto|brasileira
+coxinha|frita|recheada de frango|brasileira
+pastel|frito|com recheios variados|brasileira
+sushi|enrolado|com peixe cru|japonesa
+yakisoba|salteado|com legumes e carne|oriental
+tacos|dobrados|com carne e temperos|mexicana
+empada|assada|com recheio cremoso|brasileira
+churrasco|grelhado|feito com carnes|brasileira
+risoto|cremoso|feito com arroz|italiana
+salada|refrescante|com vegetais|universal
+omelete|fofa|feita com ovos|francesa
+strogonoff|cremoso|com molho de creme e carne|russa/brasileira
+batatafrita|crocante|de batata|universal
+sanduiche|montado|com pão e recheio|universal
+acaraje|frito|de feijão-fradinho|baiana
+tapioca|macia|de goma de mandioca|nordestina
+pao|assado|de trigo|universal
+bolo|fofo|de farinha e açúcar|confeitaria
+brigadeiro|doce|de chocolate|brasileira
+pudim|gelado|de leite condensado|brasileira
+sorvete|gelado|com sabores variados|universal
+chocolate|doce|feito de cacau|universal
+queijo|curado|de leite|laticínio
+panqueca|enrolada|com recheio|brasileira
+cuscuz|granulado|de milho|nordestina
+farofa|tostada|de farinha e temperos|brasileira
+rabada|ensopada|com rabo bovino|brasileira
+moqueca|ensopada|de peixe|baiana
+cachorroquente|montado|com salsicha e molho|americana/brasileira
+crepe|fino|recheado doce ou salgado|francesa
+canjica|doce|de milho e leite|festa junina
+curau|cremoso|de milho verde|brasileira
+milho|cozido|em espiga|brasileira
+arroz|cozido|base alimentar|universal
+feijao|cozido|com caldo temperado|brasileira
+vinagrete|picado|com tomate e cebola|acompanhamento
+polenta|macia|de fubá|italiana
+torta|assada|com recheio doce ou salgado|confeitaria
+empanado|frito|com camada crocante|universal
+nachos|crocantes|de milho e queijo|mexicana
+esfirra|assada|com carne ou queijo|árabe
+amendoim|torrado|com sal|petisco
+pure|cremoso|de batata|acompanhamento
+abobora|doce|de polpa alaranjada|brasileira
+alface|fresca|de folhas verdes|vegetal
+paodequeijo|macio|de queijo|mineira

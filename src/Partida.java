@@ -6,19 +6,22 @@ import java.io.InputStreamReader;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.HashSet;
+import java.util.List;
 
 public class Partida {
-    
+
     private Palavra palavra_atual;   // muda ao acertar a palavra
-    private Palavra provedor;        // Paises / Comidas / Animais (polimórfico)
-    private int pontuacao;           // começa em 0 e vai crescendo
-    private int vidas;               // começa em 10; ao acertar a palavra, reinicia
-    private final int modo_de_jogo;  // 1 = paises / 2 = comidas / 3 = animais
+    private Palavra provedor;        // Paises / Comidas / Animais (polimórfico para buscar novas palavras)
+    private Dicas dicasRepo;         // repositório de dicas carregado conforme o modo
+
+    private int pontuacao;           // começa em 0 e cresce a cada palavra descoberta
+    private int vidas;               // tentativas restantes na palavra atual
+    private final int modo_de_jogo;  // 1 paises 2 comidas 3 animais
     private boolean emAndamento;
 
     // Regras de término
-    private static final int MAX_ERROS = 10;
-    private static final long LIMITE_MS = 90_000L; // 60 segundos
+    private static final int MAX_ERROS = 10;          // dispara dicas em 3, 6 e 9
+    private static final long LIMITE_MS = 90_000L;   // 90 segundos
 
     // Controle de tempo e letras erradas
     private long inicioMs;
@@ -28,14 +31,15 @@ public class Partida {
     public Partida(int modo){
         this.palavra_atual = null;
         this.provedor = null;
+        this.dicasRepo = null;
         this.pontuacao = 0;
         this.vidas = MAX_ERROS;
         this.emAndamento = true;
         this.modo_de_jogo = modo;
     }
 
-    // Getters e Setters
-    public Palavra getPalavraAtual(){
+    // Getters
+    public Palavra getPalavraAtual(){ 
         return this.palavra_atual; 
     }
     public int getPontuacao(){ 
@@ -46,12 +50,6 @@ public class Partida {
     }
     public int getMododeJogo(){ 
         return this.modo_de_jogo; 
-    }
-    public void setPalavraAtual(Palavra nova_palavra){ 
-        this.palavra_atual = nova_palavra; 
-    }
-    public void setVidas(int nova_vida){ 
-        this.vidas = nova_vida; 
     }
 
     // Encerra a partida sempre mostrando palavra e pontuação
@@ -67,7 +65,7 @@ public class Partida {
         System.out.println("Pontuação final: " + pontuacao);
     }
 
-    // Metodo para printar o modo
+    // Modo
     public void mostraModo(){
         String textoModo = switch (getMododeJogo()) {
             case 1 -> "Paises";
@@ -78,17 +76,27 @@ public class Partida {
         System.out.println("Modo selecionado: " + textoModo);
     }
 
-    // Escolhe a subclasse certa pelo modo
+    // Subclasse certa para buscar palavras
     private Palavra criarProvedorPorModo() {
         return switch (modo_de_jogo) {
             case 1 -> new Paises();
             case 2 -> new Comidas();
             case 3 -> new Animais();
-            default -> throw new IllegalArgumentException("Modo inválido! Use 1, 2 ou 3.");
+            default -> throw new IllegalArgumentException("Modo inválido. Use 1, 2 ou 3.");
         };
     }
 
-    // Inicia a partida e define a primeira palavra
+    // Caminho do arquivo de dicas por modo
+    private String caminhoDicasPorModo() {
+        return switch (modo_de_jogo) {
+            case 1 -> "projetos_java/palavra_secreta/arquivos_do_jogo/paises_dicas.txt";
+            case 2 -> "projetos_java/palavra_secreta/arquivos_do_jogo/comidas_dicas.txt";
+            case 3 -> "projetos_java/palavra_secreta/arquivos_do_jogo/animais_dicas.txt";
+            default -> throw new IllegalArgumentException("Modo inválido. Use 1, 2 ou 3.");
+        };
+    }
+
+    // Inicia a partida: carrega dicas, sorteia a primeira palavra e entra no loop
     public void iniciarPartida() throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         System.out.println("Pronto para iniciar a partida?");
@@ -98,16 +106,18 @@ public class Partida {
 
         if (resposta == 1) {
             this.provedor = criarProvedorPorModo();
-            this.palavra_atual = provedor.buscarPalavra();
+            this.dicasRepo = Dicas.carregar(caminhoDicasPorModo());
 
-            this.inicioMs = System.currentTimeMillis(); // inicia cronômetro
+            this.palavra_atual = provedor.buscarPalavra();
+            anexarDicasDaPalavraAtual();
+
+            this.inicioMs = System.currentTimeMillis();
             this.vidas = MAX_ERROS;
             this.letrasErradas.clear();
             this.emAndamento = true;
 
-            System.out.println("Partida iniciada! tempo máximo 60s | erros por palavra " + MAX_ERROS);
+            System.out.println("Partida iniciada. tempo máximo 90s e erros por palavra " + MAX_ERROS);
             mostraModo();
-            System.out.println("Palavra: " + palavra_atual.exibirPalavraParcial());
 
             rodarJogo();
         } else {
@@ -118,12 +128,11 @@ public class Partida {
     // Loop principal
     public void rodarJogo() {
         try (Scanner input = new Scanner(System.in)) {
-            System.out.println("=== Jogo iniciado! ===");
+            System.out.println("=== Jogo iniciado ===\n");
             System.out.println("Palavra: " + palavra_atual.exibirPalavraParcial());
             System.out.println("Tentativas restantes: " + vidas);
 
             while (emAndamento) {
-                // Verifica tempo
                 long decorrido = System.currentTimeMillis() - inicioMs;
                 long restante = Math.max(0, LIMITE_MS - decorrido);
                 if (restante == 0) {
@@ -147,53 +156,79 @@ public class Partida {
                 boolean acertou = palavra_atual.revelarLetra(tentativa);
 
                 if (acertou) {
-                    System.out.println("Acertou!");
+                    System.out.println("\n################\nAcertou uma letra.\n################\n");
                 } else {
                     // não penaliza repetição da mesma letra errada
                     if (!letrasErradas.contains(tentativa)) {
                         letrasErradas.add(tentativa);
                         vidas--;
+                        System.out.println("\n################\nErrou tente outra letra!.\n################\n");
                     } else {
-                        System.out.println("Você já tentou essa letra errada. Sem penalidade.");
+                        System.out.println("Você já tentou essa letra errada. Sem penalidade.\n");
                     }
-                    System.out.println("Erros: " + (MAX_ERROS - vidas) + "/" + MAX_ERROS + "  Erradas: " + letrasErradas);
-                    System.out.println("Tentativas restantes: " + vidas);
+                    
                 }
 
+                //Fala os status entre uma tentativa e outra do jogador
+                System.out.println("Erros: " + (MAX_ERROS - vidas) + "/" + MAX_ERROS + "  Erradas: " + letrasErradas);
+                System.out.println("Tentativas restantes: " + vidas);
+                int errosAtuais = letrasErradas.size();
+                mostrarDicaSeNecessaria(errosAtuais); // mostra dica em 3, 6 e 9
                 System.out.println("Palavra: " + palavra_atual.exibirPalavraParcial());
 
-                // Atualiza estado da palavra
                 palavra_atual.atualizarDescoberta();
 
-                // Venceu a palavra → +1 ponto, nova palavra, erros zerados
+                // Acertou a palavra
                 if (palavra_atual.isDescoberta()) {
                     pontuacao++;
-                    System.out.println("\nParabéns! Você descobriu: " + palavra_atual.getTexto() + "  | Pontuação: " + pontuacao);
+                    System.out.println("\n######################\nParabéns. Você descobriu: " + palavra_atual.getTexto() + "  Pontuação: " + pontuacao + "\n######################");
 
                     try {
                         this.palavra_atual = provedor.buscarPalavra();
+                        anexarDicasDaPalavraAtual();
                     } catch (IOException e) {
-                        encerrarPartida("Erro ao buscar nova palavra: " + e.getMessage());
+                        encerrarPartida("Erro ao buscar nova palavra. " + e.getMessage());
                         break;
                     }
 
                     this.vidas = MAX_ERROS;
                     this.letrasErradas.clear();
 
-                    System.out.println("\nNova palavra!");
+                    System.out.println("\nNova palavra");
                     System.out.println("Palavra: " + palavra_atual.exibirPalavraParcial());
                     System.out.println("Tentativas restantes: " + vidas);
                     continue;
                 }
 
-                // Estourou erros na palavra atual
+                // Estourou erros
                 if (vidas == 0) {
                     encerrarPartida("Número máximo de erros atingido.");
                     break;
                 }
             }
         } catch (Exception e) {
-            encerrarPartida("Erro inesperado: " + e.getMessage());
+            encerrarPartida("Erro inesperado. " + e.getMessage());
+        }
+    }
+
+    // Anexa as dicas da palavra atual a partir do repositório já carregado
+    private void anexarDicasDaPalavraAtual() {
+        if (dicasRepo != null && palavra_atual != null) {
+            List<Dica> dicas = dicasRepo.getDicas(palavra_atual.getTexto());
+            palavra_atual.anexarDicas(dicas);
+        }
+    }
+
+    // Mostra a dica de acordo com a contagem de erros únicos
+    private void mostrarDicaSeNecessaria(int errosAtuais) {
+        if (errosAtuais >= 3 && palavra_atual.getDica1() != null) {
+            System.out.println("########### DICA 1: " + palavra_atual.getDica1() + " ###########");
+            if (errosAtuais >= 6 && palavra_atual.getDica2() != null) {
+                System.out.println("########### DICA 2: " + palavra_atual.getDica2() + " ###########");
+                if (errosAtuais >= 9 && palavra_atual.getDica3() != null) {
+                    System.out.println("########### DICA 3: " + palavra_atual.getDica3() + " ###########");
+                }
+            }
         }
     }
 }

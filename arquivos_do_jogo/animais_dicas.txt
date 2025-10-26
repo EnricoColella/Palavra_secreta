@@ -1,0 +1,52 @@
+# animais
+cachorro|doméstico|mamífero|casa
+gato|doméstico|felino|casa
+elefante|grande|mamífero|savana
+girafa|pescoço longo|mamífero|savana
+leao|felino|juba|savana
+tigre|listrado|felino|floresta
+urso|forte|mamífero|floresta
+coelho|rápido|mamífero|campo
+macaco|ágil|mamífero|floresta
+rato|pequeno|roedor|casa
+pato|aquático|ave|lago
+galinha|doméstica|ave|fazenda
+cavalo|forte|mamífero|fazenda
+ovelha|lanosa|mamífero|fazenda
+vaca|produtora de leite|mamífero|fazenda
+porco|doméstico|mamífero|fazenda
+peixe|aquático|vertebrado|rio
+golfinho|inteligente|mamífero|oceano
+baleia|gigante|mamífero|oceano
+tartaruga|casco duro|réptil|mar
+cobra|peçonhenta|réptil|floresta
+sapo|anfíbio|pele úmida|pântano
+jacare|dentes afiados|réptil|pântano
+rinoceronte|chifre grande|mamífero|savana
+hipopotamo|grande|mamífero|rio
+camelo|corcunda|mamífero|deserto
+pinguim|não voa|ave|pólo sul
+aguia|voadora|ave|montanhas
+coruja|noturna|ave|floresta
+papagaio|falante|ave|floresta
+beija-flor|pequeno|ave|floresta
+borboleta|colorida|inseto|jardim
+abelha|produtora de mel|inseto|colmeia
+formiga|trabalhadora|inseto|solo
+aranha|tecelã|aracnídeo|canto
+lagarto|réptil|escamoso|deserto
+tamandua|língua comprida|mamífero|floresta
+onca|forte|felino|floresta
+lobo|selvagem|mamífero|floresta
+hiena|risada característica|mamífero|savana
+bode|barbado|mamífero|montanha
+carneiro|chifres|mamífero|fazenda
+pardal|pequeno|ave|cidade
+flamingo|rosado|ave|lago
+canguru|salta|mamífero|austrália
+camaleao|muda de cor|réptil|floresta
+panda|preto e branco|mamífero|floresta
+foca|aquática|mamífero|oceano
+pinguim|aquático|ave|antártida
+garca|pernas longas|ave|lago
+tatu|casco duro|mamífero|cerrado

@@ -1,0 +1,52 @@
+# países
+brasil|grande|tropical|américa do sul
+argentina|fria no sul|famosa pelo tango|américa do sul
+chile|comprido|cordilheira dos andes|américa do sul
+uruguai|pequeno|banhado pelo atlântico|américa do sul
+paraguai|sem saída pro mar|guarani|américa do sul
+bolivia|altitude elevada|sem saída pro mar|américa do sul
+peru|histórico|machu picchu|américa do sul
+colombia|café|caribenha|américa do sul
+venezuela|petroleira|caribenha|américa do sul
+equador|linha do equador|vulcões|américa do sul
+mexico|cultura asteca|tacos|américa do norte
+canada|gelado|florestas e lagos|américa do norte
+estadosunidos|grande economia|diverso|américa do norte
+portugal|língua portuguesa|vinhos|europa
+espanha|paella|cultura latina|europa
+franca|torre eiffel|vinhos|europa
+alemanha|industrial|berlim|europa
+italia|pizzas|roma|europa
+suecia|nórdica|fria|europa
+noruega|fiordes|nórdica|europa
+dinamarca|nórdica|monarquia|europa
+finlandia|tecnologia|fria|europa
+islandia|vulcões|gelo|europa
+inglaterra|reino unido|londres|europa
+irlanda|verde|ilha|europa
+escocia|castelos|gaitas de fole|europa
+polonia|histórica|varsóvia|europa
+ucrania|campos férteis|kiev|europa
+grecia|antiga|ilhas|europa
+turquia|ponte entre europa e ásia|istambul|ásia
+egito|pirâmides|nilo|áfrica
+marrocos|deserto|marrakech|áfrica
+africa|diversa|vários países|áfrica
+nigeria|populosa|petroleira|áfrica
+angola|lusófona|recursos naturais|áfrica
+japao|tecnologia|ilhas|ásia
+china|populosa|grande muralha|ásia
+coreiadosul|tecnologia|k-pop|ásia
+india|diversa|espiritual|ásia
+indonesia|arquipélago|tropical|ásia
+australia|cangurus|ilha-continente|oceania
+novazelandia|verde|ilhas|oceania
+russia|grande|fria|europa/ásia
+ucrania|agrícola|leste europeu|europa
+holanda|moinhos|tulipas|europa
+belgica|chocolates|bruxelas|europa
+suica|neutra|montanhosa|europa
+austria|montanhosa|viena|europa
+croacia|costa adriática|turismo|europa
+hungria|banhos termais|budapeste|europa
+tchequia|castelos|praga|europa
